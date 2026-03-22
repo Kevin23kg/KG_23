@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Gema ❤️</title>
+    <style>
+        :root {
+            /* PALETA MÁGICA: Negro y Morado Neón */
+            --fondo: #000000; /* Negro absoluto */
+            --tarjeta: #10001a; /* Morado extremadamente oscuro */
+            --borde-neon: #bc13fe; /* Morado neón brillante */
+            --texto-blanco: #f0f0f0;
+            --detalle-morado: #e0b0ff; /* Morado claro para resaltar */
+        }
+
+        body {
+            background-color: var(--fondo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- PANTALLA DE INICIO (Girasol Real) --- */
+        #pantalla-inicio {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease, visibility 1s;
+            cursor: pointer;
+        }
+
+        .girasol-img {
+            width: 140px; /* Tamaño ajustado para que se vea bien */
+            margin-bottom: 10px;
+            /* MANTENEMOS EL COLOR AMARILLO NATURAL (sin filtros) */
+            filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.4)); /* Suave resplandor amarillo */
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); } /* Pulsación más suave */
+        }
+
+        /* --- TARJETA PRINCIPAL --- */
+        .card {
+            background-color: var(--tarjeta);
+            padding: 35px;
+            border-radius: 30px;
+            width: 85%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid var(--borde-neon);
+            box-shadow: 0 0 25px rgba(188, 19, 254, 0.6);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid transparent;
+            margin: 6px auto;
+            width: 0; /* Empieza oculto */
+            color: var(--texto-blanco);
+        }
+
+        /* Clase que activa la animación con JS */
+        .animar-escritura {
+            animation: typing 3s steps(40, end) forwards;
+        }
+
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+
+        /* Retrasos para que salgan en orden (ahora son relativos al clic) */
+        .l1 { animation-delay: 0.2s; }
+        .l2 { animation-delay: 3.2s; }
+        .l3 { animation-delay: 6.2s; }
+        .l4 { animation-delay: 9.2s; color: var(--borde-neon); font-weight: bold; }
+
+        .arbol {
+            width: 70%;
+            margin: 25px 0;
+            opacity: 0; /* Empieza oculto */
+            filter: drop-shadow(0 0 10px var(--borde-neon));
+        }
+
+        /* Clase para el fadeIn del árbol */
+        .animar-arbol {
+            animation: fadeIn 2s forwards;
+            animation-delay: 11.2s; /* Después del texto */
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .contador-container {
+            width: 100%;
+            text-align: left;
+            margin-top: 10px;
+            opacity: 0;
+            border-top: 1px solid var(--borde-neon);
+            padding-top: 10px;
+        }
+
+        /* Clase para el fadeIn del contador */
+        .animar-contador {
+            animation: fadeIn 1s forwards;
+            animation-delay: 12.2s;
+        }
+
+        #contador { font-weight: bold; font-size: 1.4rem; color: var(--detalle-morado); }
+
+        /* --- LLUVIA DE PÉTALOS MORADOS (Fondo) --- */
+        .petalo {
+            position: absolute;
+            top: -10%;
+            background-color: #8a2be2;
+            border-radius: 50% 0 50% 50%;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pantalla-inicio" onclick="comenzar()">
+        <img src="girasol.png" class="girasol-img" alt="Girasol para Gema">
+        <h2 style="color: #fff; margin-top: 20px;">Para: Gema ❤️</h2>
+        <p style="color: var(--borde-neon); font-size: 0.9rem;">Toca para descubrir algo especial</p>
+    </div>
+
+    <div class="card">
+        <div class="typing l1">Para mi Gema, lo más lindo de mi vida:</div>
+        <div class="typing l2">Cada segundo a tu lado es un regalo,</div>
+        <div class="typing l3">y te elegiría para siempre.</div>
+        <div class="typing l4">— ¡Te Amo con todo mi corazón! —</div>
+
+        <img src="arbol.png" alt="Nuestro Árbol" class="arbol">
+
+        <div class="contenedor-inferior">
+            <div style="color: #aaaaaa; font-size: 0.9rem; margin-bottom: 5px;">Nos conocemos hace...</div>
+            <div id="contador">Calculando...</div>
+        </div>
+    </div>
+
+    <script>
+        // Función: Activa las animaciones DESPUÉS del clic
+        function comenzar() {
+            // 1. Desvanece la pantalla de inicio
+            document.getElementById('pantalla-inicio').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('pantalla-inicio').style.visibility = 'hidden';
+            }, 1000);
+
+            // 2. DISPARA LAS ANIMACIONES AHORA
+            
+            // Textos
+            const textos = document.querySelectorAll('.typing');
+            textos.forEach(t => t.classList.add('animar-escritura'));
+            
+            // Árbol
+            document.querySelector('.arbol').classList.add('animar-arbol');
+            
+            // Contador
+            document.querySelector('.contador-container').classList.add('animar-contador');
+        }
+
+        // FECHA ACTUALIZADA: 23 de Diciembre de 2025
+        const fechaConocidos = new Date('2025-12-23T00:00:00');
+
+        function actualizarContador() {
+            const ahora = new Date();
+            const diff = ahora - fechaConocidos;
+
+            const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutos = Math.floor((diff / (1000 * 60)) % 60);
+            const segundos = Math.floor((diff / 1000) % 60);
+
+            document.getElementById('contador').innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+        }
+        setInterval(actualizarContador, 1000);
+
+        // Lluvia de pétalos morados
+        for (let i = 0; i < 30; i++) {
+            let p = document.createElement('div');
+            p.className = 'petalo';
+            let size = Math.random() * 15 + 8 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = Math.random() * 3 + 4 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(p);
+        }
+    </script>
+</body>
+</html>
